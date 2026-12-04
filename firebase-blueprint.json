@@ -1,0 +1,451 @@
+{
+  "entities": {
+    "Admin": {
+      "title": "Admin",
+      "description": "Akun administrator Backoffice yang berwenang mengelola data master, persetujuan cuti, dan payroll.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "name": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "role": {
+          "type": "string",
+          "enum": ["superadmin", "admin"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "name", "role", "createdAt"]
+    },
+    "Position": {
+      "title": "Position",
+      "description": "Master data jabatan dan departemen beserta tarif harian default.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "department": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "defaultDailyRate": {
+          "type": "number"
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "title", "department", "defaultDailyRate", "description", "createdAt", "updatedAt"]
+    },
+    "Employee": {
+      "title": "Employee",
+      "description": "Data induk karyawan beserta jabatan, tarif gaji harian, dan status akun ESS.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "nik": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "fullName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "phone": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "positionId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "positionTitle": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "department": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "dailyRate": {
+          "type": "number"
+        },
+        "joinDate": {
+          "type": "string",
+          "maxLength": 10,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["aktif", "nonaktif"]
+        },
+        "essEnabled": {
+          "type": "boolean"
+        },
+        "essProvisionedAt": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "annualLeaveQuota": {
+          "type": "number"
+        },
+        "claimedFromId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "nik",
+        "fullName",
+        "email",
+        "phone",
+        "positionId",
+        "positionTitle",
+        "department",
+        "dailyRate",
+        "joinDate",
+        "status",
+        "essEnabled",
+        "essProvisionedAt",
+        "annualLeaveQuota",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "WorkSchedule": {
+      "title": "WorkSchedule",
+      "description": "Pengaturan hari kerja aktif, jam masuk, jam pulang, dan toleransi keterlambatan.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "workDays": {
+          "type": "array"
+        },
+        "startTime": {
+          "type": "string",
+          "maxLength": 5,
+          "pattern": "^\\d{2}:\\d{2}$"
+        },
+        "endTime": {
+          "type": "string",
+          "maxLength": 5,
+          "pattern": "^\\d{2}:\\d{2}$"
+        },
+        "lateToleranceMinutes": {
+          "type": "number"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "workDays", "startTime", "endTime", "lateToleranceMinutes", "updatedAt"]
+    },
+    "AttendanceRecord": {
+      "title": "AttendanceRecord",
+      "description": "Catatan presensi harian karyawan lengkap dengan foto selfie Clock-In dan Clock-Out serta snapshot tarif harian.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 160,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "employeeUid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "employeeName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "positionTitle": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "dateKey": {
+          "type": "string",
+          "maxLength": 10,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "clockInAt": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "clockInSelfie": {
+          "type": "string",
+          "maxLength": 150000
+        },
+        "clockOutAt": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "clockOutSelfie": {
+          "type": "string",
+          "maxLength": 150000
+        },
+        "status": {
+          "type": "string",
+          "enum": ["hadir", "terlambat"]
+        },
+        "dailyRateSnapshot": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "employeeUid",
+        "employeeName",
+        "positionTitle",
+        "dateKey",
+        "clockInAt",
+        "clockInSelfie",
+        "clockOutAt",
+        "clockOutSelfie",
+        "status",
+        "dailyRateSnapshot",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "LeaveRequest": {
+      "title": "LeaveRequest",
+      "description": "Pengajuan cuti atau izin karyawan beserta status persetujuan dari Backoffice.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "employeeUid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "employeeName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "positionTitle": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "type": {
+          "type": "string",
+          "enum": ["cuti_tahunan", "sakit", "izin"]
+        },
+        "startDate": {
+          "type": "string",
+          "maxLength": 10,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "endDate": {
+          "type": "string",
+          "maxLength": 10,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "totalDays": {
+          "type": "number"
+        },
+        "reason": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "status": {
+          "type": "string",
+          "enum": ["menunggu", "disetujui", "ditolak"]
+        },
+        "reviewNote": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "reviewedBy": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "employeeUid",
+        "employeeName",
+        "positionTitle",
+        "type",
+        "startDate",
+        "endDate",
+        "totalDays",
+        "reason",
+        "status",
+        "reviewNote",
+        "reviewedBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PayrollRun": {
+      "title": "PayrollRun",
+      "description": "Rekapitulasi periode penggajian harian karyawan yang disimpan oleh Admin Backoffice.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "periodLabel": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "startDate": {
+          "type": "string",
+          "maxLength": 10,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "endDate": {
+          "type": "string",
+          "maxLength": 10,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "totalEmployees": {
+          "type": "number"
+        },
+        "totalPresentDays": {
+          "type": "number"
+        },
+        "totalPayout": {
+          "type": "number"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["draft", "final"]
+        },
+        "items": {
+          "type": "array"
+        },
+        "createdBy": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "periodLabel",
+        "startDate",
+        "endDate",
+        "totalEmployees",
+        "totalPresentDays",
+        "totalPayout",
+        "status",
+        "items",
+        "createdBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/Admin" },
+      "description": "Daftar administrator Backoffice Management."
+    },
+    "/positions/{positionId}": {
+      "schema": { "$ref": "#/entities/Position" },
+      "description": "Data master jabatan dan tarif harian standar."
+    },
+    "/employees/{employeeId}": {
+      "schema": { "$ref": "#/entities/Employee" },
+      "description": "Data induk karyawan dan konfigurasi ESS."
+    },
+    "/workSchedules/{scheduleId}": {
+      "schema": { "$ref": "#/entities/WorkSchedule" },
+      "description": "Konfigurasi hari kerja dan jam shift perusahaan."
+    },
+    "/attendance/{recordId}": {
+      "schema": { "$ref": "#/entities/AttendanceRecord" },
+      "description": "Log presensi harian Clock-In/Out beserta foto selfie."
+    },
+    "/leaveRequests/{leaveId}": {
+      "schema": { "$ref": "#/entities/LeaveRequest" },
+      "description": "Pengajuan cuti dan persetujuan HR Backoffice."
+    },
+    "/payrollRuns/{runId}": {
+      "schema": { "$ref": "#/entities/PayrollRun" },
+      "description": "Periode perhitungan gaji harian (Hadir x Tarif Harian)."
+    }
+  }
+}

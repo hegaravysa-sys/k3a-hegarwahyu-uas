@@ -1,0 +1,6 @@
+{
+  "name": "KaryaPay HRM",
+  "description": "Aplikasi Human Resource Management (HRM) dengan Panel Backoffice Management dan Mobile PWA Karyawan (ESS) berbasis foto selfie clock-in/out dan payroll harian.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
